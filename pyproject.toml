@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advanced-nlp-rag-platform"
+version = "1.0.0"
+description = "Advanced multilingual (English + Roman Urdu/Urdu) NLP and hybrid RAG document intelligence platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abdullah Ahmed" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+pdf = ["pypdf>=4.2"]
+transformers = ["transformers>=4.40", "torch>=2.2", "sentence-transformers>=2.7", "datasets>=2.19", "accelerate>=0.30"]
+
+[project.scripts]
+nlp-rag = "nlp_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
