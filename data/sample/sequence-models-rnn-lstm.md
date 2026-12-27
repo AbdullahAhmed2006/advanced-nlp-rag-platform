@@ -1,0 +1,7 @@
+# Sequence Models: RNN, LSTM and GRU
+
+A Recurrent Neural Network processes a sequence one step at a time and maintains a hidden state that summarizes what it has seen so far. The same weights are reused at every time step. Plain RNNs suffer from the vanishing gradient problem: during backpropagation through time, gradients shrink exponentially over long sequences, so the network forgets information from many steps ago and cannot learn long-range dependencies.
+
+The Long Short-Term Memory network, or LSTM, fixes this with a separate cell state and three gates. The forget gate decides what to discard from the cell state, the input gate decides what new information to store, and the output gate decides what part of the cell state becomes the hidden output. Because the cell state is updated additively, gradients flow across many time steps without vanishing, so LSTMs remember context far longer than plain RNNs.
+
+The Gated Recurrent Unit, or GRU, is a simpler variant with two gates instead of three: an update gate and a reset gate. GRUs have fewer parameters, train faster, and often match LSTM performance on smaller datasets. For text classification, a bidirectional LSTM reads the sentence in both directions and classifies from the combined final states. Sequence models were the state of the art before Transformers, and they remain useful baselines and efficient choices for streaming or on-device tasks.

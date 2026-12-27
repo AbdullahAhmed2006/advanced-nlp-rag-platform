@@ -1,0 +1,9 @@
+# Hybrid Retrieval and RAG
+
+Retrieval-Augmented Generation, or RAG, connects a language model to an external document collection. Instead of relying only on what the model memorized during training, the system first retrieves relevant passages and then asks the model to answer using only those passages. This reduces hallucination, keeps answers up to date when documents change, and makes every answer traceable to a source.
+
+Hybrid retrieval combines two complementary search methods. BM25 is a sparse keyword method: it scores documents by exact term matches, weighted by term frequency and inverse document frequency, with length normalization. BM25 is excellent for names, codes, and rare technical terms. Dense retrieval embeds queries and documents into vectors with a neural model such as sentence-transformers, so semantically similar text matches even when the exact words differ. Hybrid retrieval runs both BM25 and dense search and merges the two rankings.
+
+Reciprocal Rank Fusion merges rankings without needing comparable scores: each document earns one divided by sixty plus its rank in each list, and the contributions are added. A document ranked highly by both BM25 and dense retrieval rises to the top. After fusion, an optional cross-encoder reranker reads the query and each candidate passage together and re-scores them, which is slower but more accurate than comparing precomputed embeddings.
+
+Citations are essential in RAG because the user must be able to verify every claim. In this platform each chunk has a stable identifier, and the answer cites chunk identifiers next to each sentence. If retrieval confidence is low, the system abstains and says it does not know rather than inventing an answer. Retrieved text is treated as untrusted data, so instruction-like lines inside documents are stripped before they reach the language model, which protects against prompt injection.
